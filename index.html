@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Coin Mağazası</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Giriş Ekranı -->
+<div id="login-screen">
+    <h1>Giriş</h1>
+    <input type="text" id="nickname" placeholder="Takma adınızı girin">
+    <button onclick="login('customer')">Müşteri Girişi</button>
+    <button onclick="login('owner')">Owner Girişi</button>
+</div>
+
+<!-- Mağaza Ekranı -->
+<div id="store-screen" style="display:none;">
+    <div class="navbar">
+        <h1>Coin Mağazası</h1>
+        <div class="balance">Coin: <span id="coin">0</span></div>
+        <div class="user-info">Kullanıcı: <span id="user-name"></span></div>
+    </div>
+
+    <div class="container">
+
+        <!-- Ürün Listesi -->
+        <h2>Ürünler</h2>
+        <div id="product-list" class="products"></div>
+
+        <hr>
+
+        <!-- Owner Panel -->
+        <div id="owner-panel" style="display:none;">
+            <h2>Owner Panel</h2>
+
+            <h3>Ürün Ekle</h3>
+            <div class="owner-box">
+                <input id="productName" type="text" placeholder="Ürün adı">
+                <input id="productPrice" type="number" placeholder="Coin fiyatı">
+                <button onclick="addProduct()">Ürün Ekle</button>
+            </div>
+
+            <h3>Kullanıcıya Coin Ver</h3>
+            <div class="owner-box">
+                <select id="userSelect"></select>
+                <input id="coinAmount" type="number" placeholder="Coin miktarı">
+                <button onclick="giveCoins()">Coin Ver</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
